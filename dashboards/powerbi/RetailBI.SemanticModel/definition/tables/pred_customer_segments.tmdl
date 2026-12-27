@@ -1,0 +1,85 @@
+table pred_customer_segments
+	lineageTag: 9aeaf595-881b-4ecf-bd89-6c5916949c73
+
+	column customer_id
+		dataType: string
+		lineageTag: b699bc55-328a-41b3-b125-335ad8a99e7e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column gender
+		dataType: string
+		lineageTag: 26dc79f5-8734-4bd6-ab3e-3551136cd711
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age_band
+		dataType: string
+		lineageTag: b9538e2d-503d-498c-a9c3-9fa367bb2fbb
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column recency_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6550c490-330d-46dd-a00f-0fee083731ce
+		summarizeBy: average
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		formatString: #,0
+		lineageTag: e65b70b0-79bd-499f-8c1f-2b1479ff2f8a
+		summarizeBy: average
+		sourceColumn: frequency
+
+	column monetary_clv
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eb15aaa3-1089-4a6b-9634-c428560be8d9
+		summarizeBy: average
+		sourceColumn: monetary_clv
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 100736ba-61ae-4989-b45b-de42b634c234
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	column kmeans_cluster
+		dataType: int64
+		formatString: 0
+		lineageTag: 36abff3a-4c44-42b4-a1a7-99c2391fbc4d
+		summarizeBy: none
+		sourceColumn: kmeans_cluster
+
+	column inactivity_prob_30d
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 69d1966c-d299-4617-8096-79289d4bb4f9
+		summarizeBy: average
+		sourceColumn: inactivity_prob_30d
+
+	column clv_eb_shrunk
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f0dfeeba-3d76-4576-a5a7-b6ff923edfe5
+		summarizeBy: average
+		sourceColumn: clv_eb_shrunk
+
+	column generated_at
+		dataType: string
+		lineageTag: 48afcbc0-2761-4173-847f-04d49b6c6f65
+		summarizeBy: none
+		sourceColumn: generated_at
+
+	partition pred_customer_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\gold_ml\pred_customer_segments.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"gender", type text}, {"age_band", type text}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary_clv", type number}, {"rfm_segment", type text}, {"kmeans_cluster", Int64.Type}, {"inactivity_prob_30d", type number}, {"clv_eb_shrunk", type number}, {"generated_at", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

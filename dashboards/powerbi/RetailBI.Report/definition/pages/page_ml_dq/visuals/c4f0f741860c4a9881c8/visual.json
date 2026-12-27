@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c4f0f741860c4a9881c8",
+  "position": {
+    "x": 16,
+    "y": 458,
+    "z": 6000,
+    "height": 246,
+    "width": 1248,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pred_discount_breakeven"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "pred_discount_breakeven.category",
+              "nativeQueryRef": "category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pred_discount_breakeven"
+                    }
+                  },
+                  "Property": "discount"
+                }
+              },
+              "queryRef": "pred_discount_breakeven.discount",
+              "nativeQueryRef": "discount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_discount_breakeven"
+                        }
+                      },
+                      "Property": "base_margin_pct"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_discount_breakeven.base_margin_pct)",
+              "nativeQueryRef": "base_margin_pct"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_discount_breakeven"
+                        }
+                      },
+                      "Property": "net_margin_pct"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_discount_breakeven.net_margin_pct)",
+              "nativeQueryRef": "net_margin_pct"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_discount_breakeven"
+                        }
+                      },
+                      "Property": "breakeven_lift_pct"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_discount_breakeven.breakeven_lift_pct)",
+              "nativeQueryRef": "breakeven_lift_pct"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_discount_breakeven"
+                        }
+                      },
+                      "Property": "avg_profit_per_tx"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_discount_breakeven.avg_profit_per_tx)",
+              "nativeQueryRef": "avg_profit_per_tx"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_discount_breakeven"
+                        }
+                      },
+                      "Property": "observed_transactions"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Agg(pred_discount_breakeven.observed_transactions)",
+              "nativeQueryRef": "observed_transactions"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pred_discount_breakeven"
+                  }
+                },
+                "Property": "category"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Discount Break-Even Lift Matrix (pred_discount_breakeven)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

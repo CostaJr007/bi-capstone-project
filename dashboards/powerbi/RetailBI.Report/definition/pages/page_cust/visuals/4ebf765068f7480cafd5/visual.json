@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "4ebf765068f7480cafd5",
+  "position": {
+    "x": 16,
+    "y": 452,
+    "z": 8000,
+    "height": 252,
+    "width": 618,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pred_customer_segments"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "pred_customer_segments.customer_id",
+              "nativeQueryRef": "customer_id",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pred_customer_segments"
+                    }
+                  },
+                  "Property": "kmeans_cluster"
+                }
+              },
+              "queryRef": "pred_customer_segments.kmeans_cluster",
+              "nativeQueryRef": "kmeans_cluster"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_customer_segments"
+                        }
+                      },
+                      "Property": "recency_days"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_customer_segments.recency_days)",
+              "nativeQueryRef": "recency_days",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_customer_segments"
+                        }
+                      },
+                      "Property": "monetary_clv"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Agg(pred_customer_segments.monetary_clv)",
+              "nativeQueryRef": "monetary_clv"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'K-Means Clusters (k=3): Recency vs. CLV'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

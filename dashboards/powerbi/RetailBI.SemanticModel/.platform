@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RetailBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3192896c-6f8c-4e26-807f-543450f17e43"
+  }
+}

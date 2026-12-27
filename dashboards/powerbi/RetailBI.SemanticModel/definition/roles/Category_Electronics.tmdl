@@ -1,0 +1,7 @@
+role Category_Electronics
+	modelPermission: read
+
+	tablePermission Products = [Category] = "Electronics"
+
+	annotation PBI_Id = 17941eb252094e47b2d48beb7e89bd0f
+

@@ -1,0 +1,79 @@
+table pred_sales_forecast
+	lineageTag: b61c2a78-5c92-4cf8-a0d2-804f2ebc866a
+
+	column period_month
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 32df758e-1589-4335-b309-d57ad81834e9
+		summarizeBy: none
+		sourceColumn: period_month
+
+	column granularity
+		dataType: string
+		lineageTag: 513b2d44-c8dd-46ab-ac0a-aab5dc654efb
+		summarizeBy: none
+		sourceColumn: granularity
+
+	column model_name
+		dataType: string
+		lineageTag: 569c0be6-4b71-47e0-97ca-d7238ecbada5
+		summarizeBy: none
+		sourceColumn: model_name
+
+	column actual_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9f56220b-545b-42a7-bff0-c3f1ae8a3cfa
+		summarizeBy: sum
+		sourceColumn: actual_revenue
+
+	column forecast_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 718d4064-6fc2-4ac8-9781-a998738ad4c3
+		summarizeBy: sum
+		sourceColumn: forecast_revenue
+
+	column ci95_lower
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dc415ea3-47cf-47a4-9da5-70687aca046f
+		summarizeBy: sum
+		sourceColumn: ci95_lower
+
+	column ci95_upper
+		dataType: double
+		formatString: #,0.00
+		lineageTag: acd5ba24-2865-4ba9-a628-8536ba783834
+		summarizeBy: sum
+		sourceColumn: ci95_upper
+
+	column wape_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: a4da7c98-465a-4fce-96d7-c6b1d454254b
+		summarizeBy: average
+		sourceColumn: wape_pct
+
+	column is_forecast
+		dataType: boolean
+		lineageTag: cd8fba90-46df-4abe-bf36-9b0660621e3e
+		summarizeBy: none
+		sourceColumn: is_forecast
+
+	column generated_at
+		dataType: string
+		lineageTag: 28dd47e4-55bf-4960-8a09-e3c1968f2709
+		summarizeBy: none
+		sourceColumn: generated_at
+
+	partition pred_sales_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\gold_ml\pred_sales_forecast.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"period_month", type date}, {"granularity", type text}, {"model_name", type text}, {"actual_revenue", type number}, {"forecast_revenue", type number}, {"ci95_lower", type number}, {"ci95_upper", type number}, {"wape_pct", type number}, {"is_forecast", type logical}, {"generated_at", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

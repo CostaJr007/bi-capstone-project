@@ -1,0 +1,69 @@
+table dim_date
+	lineageTag: f6210abe-4a4a-4e41-b7aa-4db0eb93d03d
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 170327d8-742e-48d3-b8ab-60cb008af7f3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 601df6ef-0eb2-4ca3-8237-a075c009cbf6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		dataType: string
+		lineageTag: 40b60c08-11dd-4539-9361-836e23c0f7f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column YearQuarter
+		dataType: string
+		lineageTag: ee805127-d756-40ef-9125-c359fe2797b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearQuarter]
+
+	column MonthNum
+		dataType: int64
+		formatString: 0
+		lineageTag: c8508214-5278-4f20-a491-8edcf5b59d03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNum]
+
+	column MonthName
+		dataType: string
+		lineageTag: d388e1fa-9f56-499a-b0fb-b9a781b1e259
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNum
+
+	column YearMonth
+		dataType: string
+		lineageTag: d91655f3-e343-4692-9683-fcc004ce5d3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+	column IsFullMonth
+		dataType: boolean
+		lineageTag: 455e7975-b239-495d-980f-b28344738d05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsFullMonth]
+
+	partition dim_date = calculated
+		mode: import
+		source = ADDCOLUMNS ( CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2025, 12, 31 ) ), "Year", YEAR ( [Date] ), "Quarter", "Q" & QUARTER ( [Date] ), "YearQuarter", YEAR ( [Date] ) & "-Q" & QUARTER ( [Date] ), "MonthNum", MONTH ( [Date] ), "MonthName", FORMAT ( [Date], "MMM" ), "YearMonth", FORMAT ( [Date], "YYYY-MM" ), "IsFullMonth", IF ( FORMAT ( [Date], "YYYY-MM" ) IN { "2023-09", "2025-09" }, FALSE (), TRUE () ) )
+

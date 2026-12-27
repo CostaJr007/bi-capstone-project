@@ -1,0 +1,95 @@
+table _Measures
+	lineageTag: 8c074445-27cd-415d-97a9-e1347297fd25
+
+	measure 'Gross Revenue' = SUMX ( Transactions, Transactions[Quantity] * RELATED ( Products[UnitPrice] ) )
+		formatString: #,0.00
+		lineageTag: ee685906-5b95-4dac-bb58-df52eff75761
+
+	measure 'Net Revenue' = SUM ( Transactions[NetSalesLine] )
+		formatString: #,0.00
+		lineageTag: 70f11f1b-220f-49b2-95eb-31327c2bcbe3
+
+	measure 'Total Cost' = SUMX ( Transactions, Transactions[Quantity] * RELATED ( Products[CostPrice] ) )
+		formatString: #,0.00
+		lineageTag: a57f60f8-e881-4200-b933-d67723acf512
+
+	measure 'Total Profit' = SUM ( Transactions[ProfitLine] )
+		formatString: #,0.00
+		lineageTag: 5ba0fa6e-d9ca-44d9-961f-5b7b576317e8
+
+	measure 'Total Discounts' = [Gross Revenue] - [Net Revenue]
+		formatString: #,0.00
+		lineageTag: 59c41d56-ca48-4515-9fe4-bcfb7732a70d
+
+	measure 'Profit Margin %' = DIVIDE ( [Total Profit], [Net Revenue] )
+		formatString: 0.00%
+		lineageTag: 62e06a49-2dc4-4aff-b73e-52858ac0c099
+
+	measure 'Total Transactions' = COUNTROWS ( Transactions )
+		formatString: #,0
+		lineageTag: 19aeeec0-468b-4ac7-9a94-ebeb0ae18743
+
+	measure 'Total Units' = SUM ( Transactions[Quantity] )
+		formatString: #,0
+		lineageTag: 8e2872e6-42b5-4dcc-af8b-42994795daf3
+
+	measure AOV = DIVIDE ( [Net Revenue], [Total Transactions] )
+		formatString: #,0.00
+		lineageTag: 76011651-bcac-4426-8bc4-995f7eba5b89
+
+	measure 'Profit per Unit' = DIVIDE ( [Total Profit], [Total Units] )
+		formatString: #,0.00
+		lineageTag: 7e9779c2-e1b2-4899-bd3c-8787a050d01f
+
+	measure 'Active Customers' = DISTINCTCOUNT ( Transactions[CustomerID] )
+		formatString: #,0
+		lineageTag: fe9fe69a-9cab-4383-9f08-bb35a11186d3
+
+	measure 'Avg Observed CLV' = DIVIDE ( [Net Revenue], [Active Customers] )
+		formatString: #,0.00
+		lineageTag: 99d4e211-aa8b-4d02-9896-2e917a234d72
+
+	measure 'Avg Revenue per Store' = DIVIDE ( [Net Revenue], DISTINCTCOUNT ( Stores[StoreID] ) )
+		formatString: #,0.00
+		lineageTag: 86388013-28c7-4911-bba3-c7ad3a7d7498
+
+	measure 'Repeat Customer Rate' = VAR CustOrders = ADDCOLUMNS ( VALUES ( Customers[CustomerID] ), "Orders", [Total Transactions] ) RETURN DIVIDE ( COUNTROWS ( FILTER ( CustOrders, [Orders] > 1 ) ), COUNTROWS ( CustOrders ) )
+		formatString: 0.0%
+		lineageTag: fb114c35-1d9e-4d9f-8465-1ae4ca4351dc
+
+	measure 'Avg Tenure Days' = AVERAGE ( Customers[CustomerTenureDays] )
+		formatString: #,0
+		lineageTag: ff2bd1f3-cdcc-48dd-9f79-e44043b417a0
+
+	measure 'Revenue (Full Months)' = CALCULATE ( [Net Revenue], dim_date[IsFullMonth] = TRUE () )
+		formatString: #,0.00
+		lineageTag: e0e8b101-78b5-4b00-b961-63a8f02eeda8
+
+	measure 'Profit (Full Months)' = CALCULATE ( [Total Profit], dim_date[IsFullMonth] = TRUE () )
+		formatString: #,0.00
+		lineageTag: 31c5eb08-0256-4630-95ae-98cb28e69193
+
+	measure 'Pre-Join Anomaly Count' = CALCULATE ( COUNTROWS ( Transactions ), Transactions[IsPreJoinPurchase] = TRUE () )
+		formatString: #,0
+		lineageTag: d83c7e93-ac36-4bdb-a366-4aef6924a787
+
+	measure 'Negative Profit Count' = CALCULATE ( COUNTROWS ( Transactions ), Transactions[ProfitLine] < 0 ) + 0
+		formatString: #,0
+		lineageTag: 5a463c22-9e67-4269-bab7-1f7a56dd2b47
+
+	measure 'YoY Comparable %' = VAR P1 = CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[Date], DATE ( 2023, 10, 1 ), DATE ( 2024, 8, 31 ) ) ) VAR P2 = CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[Date], DATE ( 2024, 10, 1 ), DATE ( 2025, 8, 31 ) ) ) RETURN DIVIDE ( P2 - P1, P1 )
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: 90b93018-99ab-417a-9312-0a046ea187f6
+
+	column Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 89d8d618-97f4-45cf-9ac1-63478efd1029
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE ( "Dummy", INTEGER, { { 1 } } )
+

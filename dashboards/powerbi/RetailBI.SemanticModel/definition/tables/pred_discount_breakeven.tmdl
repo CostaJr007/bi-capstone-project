@@ -1,0 +1,67 @@
+table pred_discount_breakeven
+	lineageTag: 8a295943-996f-4ac2-99f5-2859285e7b56
+
+	column category
+		dataType: string
+		lineageTag: ce7c9b5f-f549-44a5-a83e-0d56411a8dcc
+		summarizeBy: none
+		sourceColumn: category
+
+	column discount
+		dataType: double
+		formatString: 0%
+		lineageTag: 1a9d56cd-dd72-42e8-ae64-1c558c3b19da
+		summarizeBy: none
+		sourceColumn: discount
+
+	column base_margin_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: abfcf301-6009-491e-8fb4-c335280e72e1
+		summarizeBy: average
+		sourceColumn: base_margin_pct
+
+	column net_margin_pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: f4c99548-3c37-4fc6-b543-5e4e8ea21f32
+		summarizeBy: average
+		sourceColumn: net_margin_pct
+
+	column breakeven_lift_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c53e0d66-af12-4444-8fd5-70322cd004e0
+		summarizeBy: average
+		sourceColumn: breakeven_lift_pct
+
+	column avg_profit_per_tx
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a532bf3-6822-4666-8f6a-6fbe368f341d
+		summarizeBy: average
+		sourceColumn: avg_profit_per_tx
+
+	column observed_transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: b7574890-5b17-4eaa-8da0-71f7be104660
+		summarizeBy: sum
+		sourceColumn: observed_transactions
+
+	column generated_at
+		dataType: string
+		lineageTag: 5eae3b48-fe4d-42e3-902c-49471b595ca2
+		summarizeBy: none
+		sourceColumn: generated_at
+
+	partition pred_discount_breakeven = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\gold_ml\pred_discount_breakeven.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"category", type text}, {"discount", type number}, {"base_margin_pct", type number}, {"net_margin_pct", type number}, {"breakeven_lift_pct", type number}, {"avg_profit_per_tx", type number}, {"observed_transactions", Int64.Type}, {"generated_at", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

@@ -1,0 +1,7 @@
+role Manager_North
+	modelPermission: read
+
+	tablePermission Stores = [Region] = "North"
+
+	annotation PBI_Id = 8694d70122b6458baafbb70db5025864
+

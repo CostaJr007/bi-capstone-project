@@ -1,0 +1,93 @@
+table Transactions
+	lineageTag: 49ff5a85-ef51-4f96-a24c-9f47e3d22116
+
+	column TransactionID
+		dataType: string
+		lineageTag: 7f8446c0-b4a5-47b1-b395-eb42b10696bf
+		summarizeBy: none
+		sourceColumn: TransactionID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1351fd5c-c617-4bc0-9d72-3756dd5895c6
+		summarizeBy: none
+		sourceColumn: Date
+
+	column CustomerID
+		dataType: string
+		lineageTag: ac584bb2-1981-4508-a316-4fbc4a75f91a
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column ProductID
+		dataType: string
+		lineageTag: 47b07135-03bf-4737-af59-7e08647399b7
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column StoreID
+		dataType: string
+		lineageTag: d9ff6e63-48c5-4e58-9b82-69aa12d64a6f
+		summarizeBy: none
+		sourceColumn: StoreID
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4c89e02f-3c6b-4775-bcf7-404d26d818cd
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column Discount
+		dataType: double
+		formatString: 0%
+		lineageTag: ee5d56b2-e155-44c5-83fb-a7104e731b25
+		summarizeBy: average
+		sourceColumn: Discount
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: bb7c47d4-4e3b-4e63-a6c1-aa2abbb54f3e
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column DiscountTier = FORMAT ( Transactions[Discount], "0%" )
+		dataType: string
+		lineageTag: 0ed7d67a-2b70-4b06-b940-9def101b2cde
+		summarizeBy: none
+		sortByColumn: DiscountSort
+
+	column DiscountSort = ROUND ( Transactions[Discount] * 100, 0 )
+		dataType: int64
+		isHidden
+		lineageTag: 4517febb-948b-4711-ad9b-3b92b68dd98f
+		summarizeBy: none
+
+	column IsPreJoinPurchase = Transactions[Date] < RELATED ( Customers[JoinDate] )
+		dataType: boolean
+		lineageTag: 743e873d-7713-4084-9ac3-89b907c10f82
+		summarizeBy: none
+
+	column NetSalesLine = Transactions[Quantity] * RELATED ( Products[UnitPrice] ) * ( 1 - Transactions[Discount] )
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ce205466-c515-4ff9-949d-d525452be34e
+		summarizeBy: sum
+
+	column ProfitLine = Transactions[NetSalesLine] - ( Transactions[Quantity] * RELATED ( Products[CostPrice] ) )
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b9264c28-0966-4645-97e7-f9bfef4b70bf
+		summarizeBy: sum
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\raw\transactions.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TransactionID", type text}, {"Date", type date}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Quantity", Int64.Type}, {"Discount", type number}, {"PaymentMethod", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b0eae9b2ee9c4fbb8c10",
+  "position": {
+    "x": 16,
+    "y": 190,
+    "z": 5000,
+    "height": 256,
+    "width": 1248,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pred_sales_forecast"
+                    }
+                  },
+                  "Property": "period_month"
+                }
+              },
+              "queryRef": "pred_sales_forecast.period_month",
+              "nativeQueryRef": "period_month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_sales_forecast"
+                        }
+                      },
+                      "Property": "actual_revenue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Agg(pred_sales_forecast.actual_revenue)",
+              "nativeQueryRef": "actual_revenue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_sales_forecast"
+                        }
+                      },
+                      "Property": "forecast_revenue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Agg(pred_sales_forecast.forecast_revenue)",
+              "nativeQueryRef": "forecast_revenue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_sales_forecast"
+                        }
+                      },
+                      "Property": "ci95_upper"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Agg(pred_sales_forecast.ci95_upper)",
+              "nativeQueryRef": "ci95_upper"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "pred_sales_forecast"
+                        }
+                      },
+                      "Property": "ci95_lower"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Agg(pred_sales_forecast.ci95_lower)",
+              "nativeQueryRef": "ci95_lower"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pred_sales_forecast"
+                  }
+                },
+                "Property": "period_month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly Revenue Forecast — MA-3m Baseline (95% CI)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

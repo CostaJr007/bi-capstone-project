@@ -1,0 +1,180 @@
+{
+  "name": "Enterprise Retail BI — Accenture Executive Dark",
+  "dataColors": [
+    "#B44CFF",
+    "#2DD4BF",
+    "#818CF8",
+    "#FBBF24",
+    "#94A3B8",
+    "#F87171",
+    "#7C3AED",
+    "#14B8A6"
+  ],
+  "background": "#0B0B10",
+  "foreground": "#F3F4F6",
+  "tableAccent": "#B44CFF",
+  "good": "#2DD4BF",
+  "neutral": "#FBBF24",
+  "bad": "#F87171",
+  "maximum": "#B44CFF",
+  "center": "#475569",
+  "minimum": "#2A163D",
+  "textClasses": {
+    "callout": {
+      "fontSize": 16,
+      "fontFace": "Segoe UI Bold",
+      "color": "#F3F4F6"
+    },
+    "title": {
+      "fontSize": 10.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F3F4F6"
+    },
+    "header": {
+      "fontSize": 9.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#A1A6BC"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#D1D5E6"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#14141D" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#2A2A3E" } },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 10.5,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": { "solid": { "color": "#F3F4F6" } }
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          { "top": 4, "bottom": 4, "left": 8, "right": 8 }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 16,
+            "fontFamily": "Segoe UI Bold",
+            "color": { "solid": { "color": "#F3F4F6" } },
+            "labelDisplayUnits": 1
+          }
+        ],
+        "categoryLabels": [
+          { "show": false }
+        ],
+        "padding": [
+          { "top": 2, "bottom": 2, "left": 8, "right": 8 }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          { "show": false }
+        ],
+        "items": [
+          {
+            "textSize": 9,
+            "fontColor": { "solid": { "color": "#F3F4F6" } },
+            "background": { "solid": { "color": "#1C1C28" } }
+          }
+        ],
+        "padding": [
+          { "top": 2, "bottom": 2, "left": 6, "right": 6 }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontSize": 8.5,
+            "fontFamily": "Segoe UI Semibold",
+            "fontColor": { "solid": { "color": "#D1D5E6" } },
+            "backColor": { "solid": { "color": "#1C1C28" } }
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 8.5,
+            "fontFamily": "Segoe UI",
+            "fontColorPrimary": { "solid": { "color": "#F3F4F6" } },
+            "backColorPrimary": { "solid": { "color": "#14141D" } },
+            "backColorSecondary": { "solid": { "color": "#181823" } }
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "categoryAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "valueAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "legend": [{ "fontSize": 8.5, "position": "Top", "labelColor": { "solid": { "color": "#D1D5E6" } } }]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "categoryAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "valueAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "legend": [{ "fontSize": 8.5, "position": "Top", "labelColor": { "solid": { "color": "#D1D5E6" } } }]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "categoryAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "valueAxis": [{ "fontSize": 8.5, "showAxisTitle": false, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "legend": [{ "fontSize": 8.5, "position": "Top", "labelColor": { "solid": { "color": "#D1D5E6" } } }]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "legend": [{ "show": false }],
+        "labels": [{ "fontSize": 8.5, "labelStyle": "Category, percent of total", "color": { "solid": { "color": "#F3F4F6" } } }]
+      }
+    },
+    "scatterChart": {
+      "*": {
+        "categoryAxis": [{ "fontSize": 8.5, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "valueAxis": [{ "fontSize": 8.5, "labelColor": { "solid": { "color": "#A1A6BC" } } }],
+        "legend": [{ "fontSize": 8.5, "position": "Top", "labelColor": { "solid": { "color": "#D1D5E6" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0B0B10" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

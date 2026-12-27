@@ -1,0 +1,51 @@
+table Products
+	lineageTag: 39e2d424-3aab-4b8b-8d93-d72c4ed9ede8
+
+	column ProductID
+		dataType: string
+		lineageTag: e78389bc-8c08-48bc-8d65-33c2054668df
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column ProductName
+		dataType: string
+		lineageTag: 6edf09f8-eadc-4b01-b89c-16d7c2a8b2b2
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: ef66e345-dcb7-4cf9-8810-23872dab046e
+		summarizeBy: none
+		sourceColumn: Category
+
+	column SubCategory
+		dataType: string
+		lineageTag: 38fd39a1-fc30-4936-9d2c-315daeaf774a
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+	column UnitPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6a793383-876d-43e6-b901-7852144aae4c
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column CostPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d0b8c128-9358-40b1-928b-61f7d3299eb4
+		summarizeBy: none
+		sourceColumn: CostPrice
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\raw\products.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"SubCategory", type text}, {"UnitPrice", type number}, {"CostPrice", type number}}, "en-US")
+				in
+				    #"Changed Type"
+

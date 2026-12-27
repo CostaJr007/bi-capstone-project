@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table Products
+ref table Stores
+ref table Transactions
+ref table dim_date
+ref table _Measures
+ref table pred_sales_forecast
+ref table pred_customer_segments
+ref table pred_discount_breakeven
+
+ref role Manager_East
+ref role Manager_West
+ref role Manager_North
+ref role Manager_South
+ref role Category_Electronics
+ref role Category_Fashion
+ref role Category_Groceries
+

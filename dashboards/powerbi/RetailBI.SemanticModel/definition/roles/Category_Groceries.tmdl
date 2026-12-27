@@ -1,0 +1,7 @@
+role Category_Groceries
+	modelPermission: read
+
+	tablePermission Products = [Category] = "Groceries"
+
+	annotation PBI_Id = d12c59c59adc4dd49342442f3d30b312
+

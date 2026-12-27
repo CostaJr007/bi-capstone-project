@@ -1,0 +1,16 @@
+relationship rel_tx_customer
+	fromColumn: Transactions.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship rel_tx_product
+	fromColumn: Transactions.ProductID
+	toColumn: Products.ProductID
+
+relationship rel_tx_store
+	fromColumn: Transactions.StoreID
+	toColumn: Stores.StoreID
+
+relationship rel_tx_date
+	fromColumn: Transactions.Date
+	toColumn: dim_date.Date
+

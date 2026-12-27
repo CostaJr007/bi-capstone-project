@@ -1,0 +1,80 @@
+table Customers
+	lineageTag: 0f5ef69d-48de-4f9c-8be5-1f2e32c28a0e
+
+	column CustomerID
+		dataType: string
+		lineageTag: 1d1b0656-8376-4003-af04-0e8ff0595277
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column FirstName
+		dataType: string
+		lineageTag: efd34161-4723-4e04-b094-cae88a8a3066
+		summarizeBy: none
+		sourceColumn: FirstName
+
+	column LastName
+		dataType: string
+		lineageTag: ce28acd6-5eb1-404f-961a-22eb3d58e839
+		summarizeBy: none
+		sourceColumn: LastName
+
+	column Gender
+		dataType: string
+		lineageTag: 52017329-9a51-4ff3-ac96-8e2a040f2ff7
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column BirthDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a263d01e-267f-4bec-9fc7-efdabec5250a
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+	column City
+		dataType: string
+		lineageTag: 331d0dd5-48e8-4d52-a223-ede55ac2d49e
+		summarizeBy: none
+		sourceColumn: City
+
+	column JoinDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a6a1cbf4-2873-4ae4-82d7-56865f33c51e
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+	column Age = DATEDIFF ( Customers[BirthDate], DATE ( 2025, 9, 9 ), YEAR )
+		dataType: int64
+		formatString: 0
+		lineageTag: 61df569e-2c1f-475c-9fbc-7398d15faf6f
+		summarizeBy: average
+
+	column AgeBand = SWITCH ( TRUE (), Customers[Age] < 25, "18-24", Customers[Age] < 35, "25-34", Customers[Age] < 45, "35-44", Customers[Age] < 55, "45-54", Customers[Age] < 65, "55-64", "65+" )
+		dataType: string
+		lineageTag: 15dd025f-009d-4fe3-b25d-9b4204983bd9
+		summarizeBy: none
+
+	column FirstPurchaseDate = CALCULATE ( MIN ( Transactions[Date] ), RELATEDTABLE ( Transactions ) )
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5621ee1e-4cb9-46d3-aa99-993f2447e1b2
+		summarizeBy: none
+
+	column CustomerTenureDays = DATEDIFF ( Customers[FirstPurchaseDate], DATE ( 2025, 9, 9 ), DAY )
+		dataType: int64
+		formatString: #,0
+		lineageTag: e063416d-bb70-4b99-87e2-b9f99e959aa2
+		summarizeBy: average
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("c:\Users\adeil\.gemini\antigravity\scratch\bi-capstone-project\data\raw\customers.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"FirstName", type text}, {"LastName", type text}, {"Gender", type text}, {"BirthDate", type date}, {"City", type text}, {"JoinDate", type date}}, "en-US")
+				in
+				    #"Changed Type"
+
