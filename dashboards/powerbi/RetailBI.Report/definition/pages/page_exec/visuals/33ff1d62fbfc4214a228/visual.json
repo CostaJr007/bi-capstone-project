@@ -23,12 +23,40 @@
                       "Entity": "dim_date"
                     }
                   },
+                  "Property": "YearQuarter"
+                }
+              },
+              "queryRef": "dim_date.YearQuarter",
+              "nativeQueryRef": "YearQuarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
                   "Property": "YearMonth"
                 }
               },
               "queryRef": "dim_date.YearMonth",
               "nativeQueryRef": "YearMonth",
               "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "dim_date.Date",
+              "nativeQueryRef": "Date"
             }
           ]
         },

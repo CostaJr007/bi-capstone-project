@@ -1,0 +1,456 @@
+{
+  "generated_at_utc": "2026-12-31T06:53:32+00:00",
+  "overall_status": "WARN",
+  "auditors": [
+    {
+      "auditor": "bi-etl-auditor",
+      "overall_status": "WARN",
+      "summary": {
+        "PASS": 24,
+        "WARN": 1,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "checks": [
+        {
+          "name": "sql_assertions_present",
+          "status": "PASS",
+          "detail": "sql\\03_quality_checks\\01_data_quality_assertions.sql contains 10 ASSERT checks.",
+          "metric": 10
+        },
+        {
+          "name": "gold_ml:pred_sales_forecast.csv",
+          "status": "PASS",
+          "detail": "Valid schema with 26 rows and 10 columns.",
+          "metric": 26
+        },
+        {
+          "name": "gold_ml:pred_customer_segments.csv",
+          "status": "PASS",
+          "detail": "Valid schema with 200 rows and 11 columns.",
+          "metric": 200
+        },
+        {
+          "name": "gold_ml:pred_discount_breakeven.csv",
+          "status": "PASS",
+          "detail": "Valid schema with 12 rows and 8 columns.",
+          "metric": 12
+        },
+        {
+          "name": "raw_schema:customers.csv",
+          "status": "PASS",
+          "detail": "Clean schema (7 cols, 200 rows).",
+          "metric": 200
+        },
+        {
+          "name": "raw_schema:products.csv",
+          "status": "PASS",
+          "detail": "Clean schema (6 cols, 50 rows).",
+          "metric": 50
+        },
+        {
+          "name": "raw_schema:stores.csv",
+          "status": "PASS",
+          "detail": "Clean schema (4 cols, 5 rows).",
+          "metric": 5
+        },
+        {
+          "name": "raw_schema:transactions.csv",
+          "status": "PASS",
+          "detail": "Clean schema (8 cols, 5000 rows).",
+          "metric": 5000
+        },
+        {
+          "name": "pk_unique:customers.CustomerID",
+          "status": "PASS",
+          "detail": "rows=200, unique=200, nulls=0, duplicates=0",
+          "metric": {
+            "rows": 200,
+            "nulls": 0,
+            "duplicates": 0
+          }
+        },
+        {
+          "name": "pk_unique:products.ProductID",
+          "status": "PASS",
+          "detail": "rows=50, unique=50, nulls=0, duplicates=0",
+          "metric": {
+            "rows": 50,
+            "nulls": 0,
+            "duplicates": 0
+          }
+        },
+        {
+          "name": "pk_unique:stores.StoreID",
+          "status": "PASS",
+          "detail": "rows=5, unique=5, nulls=0, duplicates=0",
+          "metric": {
+            "rows": 5,
+            "nulls": 0,
+            "duplicates": 0
+          }
+        },
+        {
+          "name": "pk_unique:transactions.TransactionID",
+          "status": "PASS",
+          "detail": "rows=5000, unique=5000, nulls=0, duplicates=0",
+          "metric": {
+            "rows": 5000,
+            "nulls": 0,
+            "duplicates": 0
+          }
+        },
+        {
+          "name": "referential_integrity:tx->customer",
+          "status": "PASS",
+          "detail": "0 orphan Transaction rows referencing missing customer ID.",
+          "metric": 0
+        },
+        {
+          "name": "referential_integrity:tx->product",
+          "status": "PASS",
+          "detail": "0 orphan Transaction rows referencing missing product ID.",
+          "metric": 0
+        },
+        {
+          "name": "referential_integrity:tx->store",
+          "status": "PASS",
+          "detail": "0 orphan Transaction rows referencing missing store ID.",
+          "metric": 0
+        },
+        {
+          "name": "numeric_domain_validity",
+          "status": "PASS",
+          "detail": "0 rows outside valid numeric bounds (qty>0, price>0, cost>=0, 0<=disc<1).",
+          "metric": 0
+        },
+        {
+          "name": "partial_months_flagged",
+          "status": "PASS",
+          "detail": "Partial boundary months confirmed: {'2023-09': 145, '2025-09': 49} (excluded from YoY & Full-Month visuals).",
+          "metric": {
+            "2023-09": 145,
+            "2025-09": 49
+          }
+        },
+        {
+          "name": "anomaly_pre_join_purchases",
+          "status": "WARN",
+          "detail": "996 transactions occurred before customer JoinDate (surfaced on Page 5 Data Quality).",
+          "metric": 996
+        },
+        {
+          "name": "anomaly_negative_profit",
+          "status": "PASS",
+          "detail": "0 transactions with negative profit.",
+          "metric": 0
+        },
+        {
+          "name": "regional_store_balance",
+          "status": "PASS",
+          "detail": "Stores per region: {'East': 2, 'North': 1, 'South': 1, 'West': 1} (normalizing East with 2 stores is required).",
+          "metric": {
+            "East": 2,
+            "North": 1,
+            "South": 1,
+            "West": 1
+          }
+        },
+        {
+          "name": "customer_homonyms_info",
+          "status": "PASS",
+          "detail": "2 customer rows share a First+Last name (must always key by CustomerID, never name).",
+          "metric": 2
+        },
+        {
+          "name": "sum_of_parts:category",
+          "status": "PASS",
+          "detail": "Sum of category Net Revenue diff vs total = 0.000000",
+          "metric": 0.0
+        },
+        {
+          "name": "sum_of_parts:payment_method",
+          "status": "PASS",
+          "detail": "Sum of payment_method Net Revenue diff vs total = 0.000000",
+          "metric": 0.0
+        },
+        {
+          "name": "sum_of_parts:region",
+          "status": "PASS",
+          "detail": "Sum of region Net Revenue diff vs total = 0.000000",
+          "metric": 0.0
+        },
+        {
+          "name": "sum_of_parts:discount_tier",
+          "status": "PASS",
+          "detail": "Sum of discount_tier Net Revenue diff vs total = 0.000000",
+          "metric": 0.0
+        }
+      ],
+      "ground_truth": {
+        "total_transactions": 5000,
+        "total_units": 14949,
+        "date_min": "2023-09-10",
+        "date_max": "2025-09-09",
+        "reference_date": "2025-09-09",
+        "gross_revenue": 15475171.72,
+        "net_revenue": 14301903.15,
+        "total_cost": 10475588.48,
+        "total_profit": 3826314.67,
+        "total_discounts": 1173268.57,
+        "profit_margin_pct": 26.75,
+        "aov": 2860.38,
+        "profit_per_unit": 255.96,
+        "active_customers": 200,
+        "avg_observed_clv": 71509.52,
+        "repeat_customer_rate_pct": 100.0,
+        "yoy_comparable_pct": 7.85,
+        "mom_comparable_pct": -3.86,
+        "full_month_revenue": 13774950.46,
+        "full_month_profit": 3678308.45,
+        "pre_join_anomaly_count": 996,
+        "negative_profit_count": 0,
+        "homonym_customer_rows": 2,
+        "stores_by_region": {
+          "East": 2,
+          "North": 1,
+          "South": 1,
+          "West": 1
+        },
+        "revenue_by_category": {
+          "Electronics": 6316917.31,
+          "Fashion": 6232279.75,
+          "Groceries": 1752706.09
+        },
+        "profit_by_category": {
+          "Electronics": 1632228.95,
+          "Fashion": 1660525.19,
+          "Groceries": 533560.53
+        },
+        "revenue_by_payment": {
+          "Bank Transfer": 3393650.0,
+          "Cash": 3676072.89,
+          "Credit Card": 3673746.78,
+          "Mobile Money": 3558433.48
+        },
+        "payment_share_pct": {
+          "Bank Transfer": 23.73,
+          "Cash": 25.7,
+          "Credit Card": 25.69,
+          "Mobile Money": 24.88
+        },
+        "revenue_by_region": {
+          "East": 5600680.41,
+          "North": 2900701.08,
+          "South": 2880114.73,
+          "West": 2920406.93
+        },
+        "avg_revenue_per_store_by_region": {
+          "East": 2800340.21,
+          "North": 2900701.08,
+          "South": 2880114.73,
+          "West": 2920406.93
+        },
+        "margin_by_discount_pct": {
+          "0%": 32.18,
+          "5%": 28.68,
+          "10%": 24.8,
+          "15%": 20.55
+        },
+        "margin_drop_0_to_max_pp": -11.63,
+        "tx_count_by_discount": {
+          "0%": 1243,
+          "5%": 1250,
+          "10%": 1183,
+          "15%": 1324
+        },
+        "units_by_discount": {
+          "0%": 3732,
+          "5%": 3720,
+          "10%": 3541,
+          "15%": 3956
+        },
+        "partial_month_tx_counts": {
+          "2023-09": 145,
+          "2025-09": 49
+        }
+      }
+    },
+    {
+      "auditor": "bi-design-auditor",
+      "overall_status": "WARN",
+      "summary": {
+        "PASS": 9,
+        "WARN": 1,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "checks": [
+        {
+          "name": "theme_palette_hygiene",
+          "status": "PASS",
+          "detail": "Theme 'Enterprise Retail BI — Accenture Executive Dark' defines 8 data colors, bg=#0B0B10.",
+          "metric": {
+            "data_colors": 8,
+            "background": "#0B0B10"
+          }
+        },
+        {
+          "name": "theme_subtitles_disabled",
+          "status": "PASS",
+          "detail": "Global subTitle.show = False (clean presentation prefers false to avoid redundant captions).",
+          "metric": false
+        },
+        {
+          "name": "report_page_count",
+          "status": "PASS",
+          "detail": "Found 5 report pages: ['page_exec', 'page_prod', 'page_store', 'page_cust', 'page_ml_dq']",
+          "metric": 5
+        },
+        {
+          "name": "canvas_bounds",
+          "status": "PASS",
+          "detail": "Checked 44 visuals across 5 pages; out_of_bounds=0.",
+          "metric": 0
+        },
+        {
+          "name": "visual_overlaps",
+          "status": "PASS",
+          "detail": "0 visual overlap collision(s) detected.",
+          "metric": 0
+        },
+        {
+          "name": "non_empty_visuals",
+          "status": "PASS",
+          "detail": "0 data visual(s) have zero bound fields.",
+          "metric": 0
+        },
+        {
+          "name": "visual_titles_present",
+          "status": "PASS",
+          "detail": "0 non-slicer visual(s) missing explicit title.",
+          "metric": 0
+        },
+        {
+          "name": "page_headers_present",
+          "status": "PASS",
+          "detail": "All 5 pages have top header banners.",
+          "metric": 0
+        },
+        {
+          "name": "donut_chart_readability",
+          "status": "WARN",
+          "detail": "1 donut readability note(s). [\"1. Executive Overview/2290d9d97c1f4abe93f2: donut Center value not explicitly sized/disabled (may truncate as '14.3...').\"]",
+          "metric": 1
+        },
+        {
+          "name": "card_and_text_hygiene",
+          "status": "PASS",
+          "detail": "0 card/textbox hygiene note(s).",
+          "metric": 0
+        }
+      ]
+    },
+    {
+      "auditor": "bi-reconciliation-auditor",
+      "overall_status": "WARN",
+      "summary": {
+        "PASS": 14,
+        "WARN": 1,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "checks": [
+        {
+          "name": "star_schema_relationships",
+          "status": "PASS",
+          "detail": "rels=4, missing=[], bidir=[], inactive=[]",
+          "metric": 4
+        },
+        {
+          "name": "expected_measures_present",
+          "status": "PASS",
+          "detail": "21 measures in _Measures; missing=[]",
+          "metric": 21
+        },
+        {
+          "name": "percentage_measure_formats",
+          "status": "PASS",
+          "detail": "All 4 percentage measures formatted with '%'."
+        },
+        {
+          "name": "dax_rule_yoy_comparable",
+          "status": "PASS",
+          "detail": "YoY Comparable % uses REMOVEFILTERS(dim_date) and compares Oct-Aug full months."
+        },
+        {
+          "name": "dax_rule_mom_comparable",
+          "status": "PASS",
+          "detail": "MoM Comparable % uses REMOVEFILTERS(dim_date) and compares Aug 2025 vs Jul 2025 full months."
+        },
+        {
+          "name": "dax_rule_weighted_margin",
+          "status": "PASS",
+          "detail": "Profit Margin % uses weighted ratio DIVIDE([Total Profit], [Net Revenue])."
+        },
+        {
+          "name": "model_sorting_and_date_table",
+          "status": "PASS",
+          "detail": "DiscountTier->DiscountSort(hidden), MonthName->MonthNum, dim_date marked Time with 2023-09/2025-09 excluded."
+        },
+        {
+          "name": "rls_roles_configured",
+          "status": "PASS",
+          "detail": "7 RLS roles found; missing=[]",
+          "metric": 7
+        },
+        {
+          "name": "m_partition_portability",
+          "status": "WARN",
+          "detail": "Hardcoded local Windows path in File.Contents() for tables: ['Customers', 'pred_customer_segments', 'pred_discount_breakeven', 'pred_sales_forecast', 'Products', 'Stores', 'Transactions'] (use a Power Query parameter before sharing broadly).",
+          "metric": [
+            "Customers",
+            "pred_customer_segments",
+            "pred_discount_breakeven",
+            "pred_sales_forecast",
+            "Products",
+            "Stores",
+            "Transactions"
+          ]
+        },
+        {
+          "name": "visual_to_model_bindings",
+          "status": "PASS",
+          "detail": "Verified 80 visual field bindings against TMDL; broken=0.",
+          "metric": 80
+        },
+        {
+          "name": "semantic_guardrail_full_months_line",
+          "status": "PASS",
+          "detail": "Executive line chart uses Full Months measures (no false drop from partial boundary months)."
+        },
+        {
+          "name": "srd_q2_time_drill_hierarchy",
+          "status": "PASS",
+          "detail": "Executive line chart supports Quarterly (YearQuarter), Monthly (YearMonth), and Daily (Date) drill-down."
+        },
+        {
+          "name": "semantic_guardrail_store_normalization",
+          "status": "PASS",
+          "detail": "Stores page includes Avg Revenue per Store (fair comparison for East=2 stores)."
+        },
+        {
+          "name": "concatenation_format_expressions",
+          "status": "PASS",
+          "detail": "YearQuarter ('YYYY-Q#'), YearMonth ('YYYY-MM'), and DiscountTier ('0%') concatenation expressions verified."
+        },
+        {
+          "name": "key_takeaway_vs_ground_truth",
+          "status": "PASS",
+          "detail": "Matched 4 Key Takeaway numeric claims against Python ground-truth.",
+          "metric": 4
+        }
+      ]
+    }
+  ]
+}

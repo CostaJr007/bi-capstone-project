@@ -28,27 +28,64 @@ bi-capstone-project/
 │   ├── 02_star_schema/              # Gold fact, dim & mart tables (bi_analytics)
 │   ├── 03_quality_checks/           # Data quality & reconciliation assertions
 │   └── 04_security_iam/             # IAM/RBAC, RLS & PII-masked views
-└── dashboards/
-    └── README.md                    # Dashboard link, screenshots & notes (Part 3)
+├── dashboards/
+│   └── README.md                    # Dashboard link, screenshots & notes (Part 3)
+├── .agents/
+│   ├── rules/bi-audit-policy.md     # Maker–Checker BI audit policy
+│   └── skills/
+│       ├── bi-etl-auditor/          # Independent ETL & data quality auditor skill
+│       ├── bi-design-auditor/       # Independent BI design & clean presentation skill
+│       └── bi-reconciliation-auditor/ # Backend <-> TMDL <-> Visuals reconciliation skill
+├── .github/workflows/bi-audit.yml   # Automated CI running all 3 auditors on push/PR
+├── scripts/
+│   ├── audit_etl_data.py            # Ground-truth KPI & ETL integrity validator
+│   ├── audit_bi_design.py           # Canvas, overlap, theme & truncation validator
+│   ├── audit_reconciliation.py      # TMDL, DAX rules, visual bindings & narrative check
+│   └── run_all_bi_audits.py         # Consolidated runner (PASS/WARN/FAIL)
+└── reports/audit/
+    ├── latest_audit_report.md       # Versioned audit evidence report (Markdown)
+    └── latest_audit_report.json     # Versioned audit evidence report (JSON)
 ```
+
+---
+
+## AI Audit Harness (Maker–Checker)
+
+This repository includes a **3-agent AI Audit Harness** that pairs **deterministic Python validators** (zero external dependencies) with **independent auditor skills** (`.agents/skills/`) and **GitHub Actions CI** (`.github/workflows/bi-audit.yml`):
+
+| Auditor | Script | Skill | Scope |
+| :--- | :--- | :--- | :--- |
+| **ETL & Data Quality** | `scripts/audit_etl_data.py` | `.agents/skills/bi-etl-auditor/SKILL.md` | Raw/Gold schemas, PK/FK integrity, domain bounds, anomalies, partial months, Python ground-truth KPIs |
+| **Design & Clean Presentation** | `scripts/audit_bi_design.py` | `.agents/skills/bi-design-auditor/SKILL.md` | Canvas bounds (`1280×720`), visual overlaps, theme hygiene, titles, donut/card truncation risks |
+| **Reconciliation & Concatenation** | `scripts/audit_reconciliation.py` | `.agents/skills/bi-reconciliation-auditor/SKILL.md` | Star Schema `1:*`, DAX rules (`REMOVEFILTERS`, weighted margin), `sortByColumn`, RLS roles, visual bindings, `Key Takeaway` claims vs ground-truth |
+
+Run all 3 auditors locally:
+
+```bash
+python scripts/run_all_bi_audits.py --require-raw
+```
+
+Latest consolidated evidence: [reports/audit/latest_audit_report.md](reports/audit/latest_audit_report.md)
 
 ---
 
 ## Deliverables Checklist
 
-### Part 1 — Business Documentation (Due this week on Blackboard)
-- [x] `docs/01_stakeholder_requirement_document.md` (SRD)
-- [x] `docs/02_project_requirement_document.md` (PRD)
-- [x] `docs/03_bi_strategy_document.md` (BI Strategy)
+### Part 1 — Business Documentation (Submit on Blackboard)
+- [x] `docs/01_stakeholder_requirement_document.md` (SRD) + PDF in `docs/part1_submission/`
+- [x] `docs/02_project_requirement_document.md` (PRD) + PDF in `docs/part1_submission/`
+- [x] `docs/03_bi_strategy_document.md` (BI Strategy) + PDF in `docs/part1_submission/`
 
 ### Part 2 — ETL Pipeline in BigQuery
-- [ ] Load raw tables (`Customers`, `Products`, `Stores`, `Transactions`) into `bi_raw` (Bronze)
-- [ ] Build staging SQL scripts in `sql/01_staging/` (`bi_staging` — Silver)
-- [ ] Build star schema & mart SQL scripts in `sql/02_star_schema/` (`bi_analytics` — Gold)
-- [ ] Validate data quality and 100% alignment with source (`sql/03_quality_checks/`)
-- [ ] Apply IAM/RBAC, RLS & PII masking policies (`sql/04_security_iam/`)
+- [x] Bronze ingestion DDL (`sql/00_bronze/`)
+- [x] Silver staging SQL scripts (`sql/01_staging/`)
+- [x] Gold star schema, KPI marts & ML tables (`sql/02_star_schema/`)
+- [x] Data quality assertions & 100% reconciliation (`sql/03_quality_checks/` + `scripts/audit_etl_data.py`)
+- [x] IAM/RBAC, RLS & PII masking policies (`sql/04_security_iam/`)
+- [ ] Replace `<PROJECT_ID>` and run SQL in a live BigQuery project *(if required for cloud evidence/screenshots)*
 
 ### Part 3 — Final Dashboard
-- [ ] Connect dashboard tool (Looker Studio / Power BI / Tableau) to BigQuery
-- [ ] Implement KPIs, calculated fields, and filters
-- [ ] Validate < 5s interaction performance and role-based access
+- [x] Build interactive 5-page Power BI dashboard (`dashboards/powerbi/RetailBI.pbip`) + dark-mode theme
+- [x] Implement 21 DAX measures (incl. `YoY Comparable %` and `MoM Comparable %`), `Q/M/D` drill-down, sorted `DiscountTier`, and 7 RLS roles
+- [x] Validate accuracy (`0.000000` diff), layout bounds, visual bindings & narrative via AI Audit Harness (`python scripts/run_all_bi_audits.py`)
+- [ ] Save final `.pbix` export (after donut `Center value` font resize in Desktop) and confirm reporting currency if required

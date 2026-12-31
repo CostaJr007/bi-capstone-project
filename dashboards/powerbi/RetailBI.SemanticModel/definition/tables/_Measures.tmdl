@@ -81,6 +81,10 @@ table _Measures
 		formatString: +0.00%;-0.00%;0.00%
 		lineageTag: 90b93018-99ab-417a-9312-0a046ea187f6
 
+	measure 'MoM Comparable %' = VAR PrevM = CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[Date], DATE ( 2025, 7, 1 ), DATE ( 2025, 7, 31 ) ) ) VAR CurrM = CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), DATESBETWEEN ( dim_date[Date], DATE ( 2025, 8, 1 ), DATE ( 2025, 8, 31 ) ) ) RETURN DIVIDE ( CurrM - PrevM, PrevM )
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: 4e8f3c21-7a9b-4d15-9c3e-6b2d1f8a0c54
+
 	column Dummy
 		dataType: int64
 		isHidden

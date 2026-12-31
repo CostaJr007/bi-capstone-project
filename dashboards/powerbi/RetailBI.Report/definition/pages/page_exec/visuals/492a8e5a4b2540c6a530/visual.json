@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "492a8e5a4b2540c6a530",
   "position": {
-    "x": 520,
+    "x": 476,
     "y": 154,
     "z": 9000,
     "height": 88,
-    "width": 240,
+    "width": 190,
     "tabOrder": 9000
   },
   "visual": {
@@ -102,5 +102,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cbc37bfd5555d4095e1d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Profit Margin %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -1,0 +1,32 @@
+name: BI Audit Harness
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 3 independent BI auditors
+        run: python scripts/run_all_bi_audits.py
+
+      - name: Print consolidated audit report
+        if: always()
+        run: cat reports/audit/latest_audit_report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload audit report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bi-audit-report
+          path: reports/audit/

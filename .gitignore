@@ -11,8 +11,10 @@ data/raw/*.xlsx
 data/raw/*.parquet
 !data/raw/README.md
 
-# OS / IDE files
+# OS / IDE / Python cache files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
+*.pyc
