@@ -22,8 +22,8 @@
                     "value": "     Key Takeaway: Discounts cut margin by -11.6 pp (32.18% to 20.55%) with zero volume lift. Comparable YoY (Oct-Aug): +7.85%.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9px",
-                      "color": "#e7b8ff"
+                      "fontSize": "9.5px",
+                      "color": "#CBD5E1"
                     }
                   }
                 ]
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2D004C'"
+                      "Value": "'#14141D'"
                     }
                   }
                 }
@@ -64,7 +64,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A2A3E'"
+                    }
+                  }
                 }
               }
             }
