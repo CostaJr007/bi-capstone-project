@@ -3,9 +3,9 @@
   "name": "c4f0f741860c4a9881c8",
   "position": {
     "x": 16,
-    "y": 458,
+    "y": 434,
     "z": 6000,
-    "height": 246,
+    "height": 274,
     "width": 1248,
     "tabOrder": 6000
   },
@@ -158,6 +158,21 @@
           }
         ]
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
