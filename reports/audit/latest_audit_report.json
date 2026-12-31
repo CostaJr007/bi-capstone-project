@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T06:53:32+00:00",
+  "generated_at_utc": "2026-12-31T06:57:38+00:00",
   "overall_status": "WARN",
   "auditors": [
     {
@@ -278,10 +278,10 @@
     },
     {
       "auditor": "bi-design-auditor",
-      "overall_status": "WARN",
+      "overall_status": "PASS",
       "summary": {
-        "PASS": 9,
-        "WARN": 1,
+        "PASS": 10,
+        "WARN": 0,
         "FAIL": 0,
         "SKIP": 0
       },
@@ -339,9 +339,9 @@
         },
         {
           "name": "donut_chart_readability",
-          "status": "WARN",
-          "detail": "1 donut readability note(s). [\"1. Executive Overview/2290d9d97c1f4abe93f2: donut Center value not explicitly sized/disabled (may truncate as '14.3...').\"]",
-          "metric": 1
+          "status": "PASS",
+          "detail": "0 donut readability note(s).",
+          "metric": 0
         },
         {
           "name": "card_and_text_hygiene",

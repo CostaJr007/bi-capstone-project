@@ -156,7 +156,8 @@
     "donutChart": {
       "*": {
         "legend": [{ "show": false }],
-        "labels": [{ "fontSize": 8.5, "labelStyle": "Category, percent of total", "color": { "solid": { "color": "#F3F4F6" } } }]
+        "labels": [{ "fontSize": 8.5, "labelStyle": "Category, percent of total", "color": { "solid": { "color": "#F3F4F6" } } }],
+        "centerValue": [{ "show": false }]
       }
     },
     "scatterChart": {

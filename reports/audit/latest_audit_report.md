@@ -1,6 +1,6 @@
 # BI AI Audit Harness — Consolidated Report
 
-- **Generated (UTC):** `2026-12-31T06:53:32+00:00`
+- **Generated (UTC):** `2026-12-31T06:57:38+00:00`
 - **Overall Status:** **`WARN`**
 
 ## Summary by Auditor
@@ -8,7 +8,7 @@
 | Auditor | Status | PASS | WARN | FAIL | SKIP |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | `bi-etl-auditor` | **WARN** | 24 | 1 | 0 | 0 |
-| `bi-design-auditor` | **WARN** | 9 | 1 | 0 | 0 |
+| `bi-design-auditor` | **PASS** | 10 | 0 | 0 | 0 |
 | `bi-reconciliation-auditor` | **WARN** | 14 | 1 | 0 | 0 |
 
 ## Python Ground-Truth KPIs
@@ -58,7 +58,7 @@
 | **PASS** | `sum_of_parts:region` | Sum of region Net Revenue diff vs total = 0.000000 |
 | **PASS** | `sum_of_parts:discount_tier` | Sum of discount_tier Net Revenue diff vs total = 0.000000 |
 
-## bi-design-auditor (`WARN`)
+## bi-design-auditor (`PASS`)
 
 | Status | Check | Details |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@
 | **PASS** | `non_empty_visuals` | 0 data visual(s) have zero bound fields. |
 | **PASS** | `visual_titles_present` | 0 non-slicer visual(s) missing explicit title. |
 | **PASS** | `page_headers_present` | All 5 pages have top header banners. |
-| **WARN** | `donut_chart_readability` | 1 donut readability note(s). ["1. Executive Overview/2290d9d97c1f4abe93f2: donut Center value not explicitly sized/disabled (may truncate as '14.3...')."] |
+| **PASS** | `donut_chart_readability` | 0 donut readability note(s). |
 | **PASS** | `card_and_text_hygiene` | 0 card/textbox hygiene note(s). |
 
 ## bi-reconciliation-auditor (`WARN`)
