@@ -207,7 +207,7 @@ def run_audit() -> dict[str, Any]:
                         f"{display_name}/{vname}: donut Center value not explicitly sized/disabled (may truncate as '14.3...')."
                     )
 
-            # KPI card truncation check
+            # KPI card truncation check (horizontal & vertical title-wrap risk)
             if vtype == "card":
                 lbl_props = _get_literal(v.get("objects", {}), ["labels"])
                 fs_raw = _lit_val(lbl_props, "fontSize")
@@ -220,6 +220,13 @@ def run_audit() -> dict[str, Any]:
                             )
                     except ValueError:
                         pass
+                if ttext and h <= 92:
+                    clean_t = ttext.strip("'")
+                    # Approximate single-line title capacity in px at ~10.5pt Semibold (chars * ~7.8 + 20px padding)
+                    if len(clean_t) * 8.2 + 20 > w:
+                        card_warnings.append(
+                            f"{display_name}/{vname}: card title '{clean_t}' may wrap to 2 lines and clip callout value inside h={h}, w={w}."
+                        )
 
         if not has_header_tb:
             pages_missing_header.append(display_name)
