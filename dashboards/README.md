@@ -1,14 +1,15 @@
 # Dashboards (Part 3)
 
-Use this folder to store documentation, design wireframes, exports, and links to the final dashboard built in **Looker Studio**, **Power BI**, or **Tableau**.
+Interactive 5-page **Power BI Project (`.pbip`)** located at [`powerbi/RetailBI.pbip`](powerbi/RetailBI.pbip), styled with [`accenture_theme.json`](accenture_theme.json). A companion step-by-step manual rebuild guide is available in [`04_tutorial_powerbi_do_zero.md`](04_tutorial_powerbi_do_zero.md).
 
-## Planned Views
-1. **Executive Overview (CRO / BI Director)** — Total Revenue, Total Profit, Net Margin, AOV, comparable-period YoY/MoM Growth
-2. **Product & Category Performance (Category Managers)** — Top/Bottom products, profitability, discount impact on margin (`0%`–`15%`)
-3. **Store & Regional Comparison (Regional Store Managers)** — Revenue/profit by store and normalized per store (`East` has 2 stores), regional trends
-4. **Customer Demographics & Behavior (Head of Marketing)** — Age bands, gender, city, CLV, tenure (`first_purchase_date`), repeat purchases, payment methods
-5. **Data Quality & Governance (BI Director / Analyst)** — Reconciliation vs `bi_raw`, `is_pre_join_purchase` anomaly monitor, refresh status
+## Implemented Views (5 Pages)
+1. **Executive Overview (`page_exec`)** — `Net Revenue`, `Total Profit`, `Profit Margin %`, `AOV`, `YoY % (Oct-Aug)`, `MoM % (Aug vs Jul)`, full-month trend with `YearQuarter → YearMonth → Date` drill-down, payment method share (clean donut), category revenue vs. profit, and sorted discount margin impact (`0%`–`15%`).
+2. **Products & Categories (`page_prod`)** — Profitability ranking across all 50 SKUs, profit by subcategory, and `Category × DiscountTier` margin matrix.
+3. **Stores & Regions (`page_store`)** — Regional total vs. `Avg Revenue per Store` (correcting `East` = 2 stores), store comparison table (`S001`–`S005`), and monthly store trend (full months).
+4. **Customers & Marketing (`page_cust`)** — `Avg Observed CLV`, `Repeat Customer Rate`, `Active Customers`, `Avg Tenure (Days)`, age band & gender, RFM segmentation, K-Means clusters (`k=3`), and top customer cities.
+5. **ML Forecast, Discount Break-Even & Data Quality (`page_ml_dq`)** — Reconciliation counters (`5,000` tx, `996` pre-`JoinDate` flagged, `0` negative profit), MA-3m revenue forecast with 95% CI, and discount break-even lift matrix (misleading `Total` row disabled).
 
-## Security & Performance Targets
-- **Refresh:** Daily | **Latency:** `< 5s` per interaction (backed by `bi_analytics.mart_*` tables)
-- **Access Control:** `Analyst` (masked PII), `Manager` (RLS by `region`/`store_id` or `category`), `Executive` (aggregated views)
+## Security, Governance & Audit
+- **Refresh:** Daily | **Latency:** `< 5s` per interaction (backed by `bi_analytics.mart_*` / Import mode)
+- **Access Control:** `Analyst` (masked PII), `Manager` (7 Power BI RLS roles by `region` / `category`), `Executive` (aggregated views)
+- **Automated Audit:** Verified via `python scripts/run_all_bi_audits.py --require-raw` (`48 PASS · 2 WARN informational · 0 FAIL`) — see [`../reports/audit/latest_audit_report.md`](../reports/audit/latest_audit_report.md).

@@ -29,7 +29,10 @@ bi-capstone-project/
 │   ├── 03_quality_checks/           # Data quality & reconciliation assertions
 │   └── 04_security_iam/             # IAM/RBAC, RLS & PII-masked views
 ├── dashboards/
-│   └── README.md                    # Dashboard link, screenshots & notes (Part 3)
+│   ├── README.md                    # Dashboard summary, views & targets (Part 3)
+│   ├── accenture_theme.json         # Dark-mode Power BI theme
+│   ├── 04_tutorial_powerbi_do_zero.md # Step-by-step manual Power BI guide
+│   └── powerbi/RetailBI.pbip        # 5-page Power BI Project (PBIR + TMDL)
 ├── .agents/
 │   ├── rules/bi-audit-policy.md     # Maker–Checker BI audit policy
 │   └── skills/
@@ -65,7 +68,7 @@ Run all 3 auditors locally:
 python scripts/run_all_bi_audits.py --require-raw
 ```
 
-Latest consolidated evidence: [reports/audit/latest_audit_report.md](reports/audit/latest_audit_report.md)
+Latest consolidated evidence (`48 PASS · 2 WARN informational · 0 FAIL`; `bi-design-auditor`: `10 PASS · 0 WARN`): [reports/audit/latest_audit_report.md](reports/audit/latest_audit_report.md)
 
 ---
 
@@ -87,5 +90,5 @@ Latest consolidated evidence: [reports/audit/latest_audit_report.md](reports/aud
 ### Part 3 — Final Dashboard
 - [x] Build interactive 5-page Power BI dashboard (`dashboards/powerbi/RetailBI.pbip`) + dark-mode theme
 - [x] Implement 21 DAX measures (incl. `YoY Comparable %` and `MoM Comparable %`), `Q/M/D` drill-down, sorted `DiscountTier`, and 7 RLS roles
-- [x] Validate accuracy (`0.000000` diff), layout bounds, visual bindings & narrative via AI Audit Harness (`python scripts/run_all_bi_audits.py`)
-- [ ] Save final `.pbix` export (after donut `Center value` font resize in Desktop) and confirm reporting currency if required
+- [x] Validate accuracy (`0.000000` diff), layout bounds, card-wrap safety, visual bindings & narrative via AI Audit Harness (`48 PASS · 2 WARN · 0 FAIL`)
+- [ ] Save final `.pbix` export if single-file submission is required and confirm reporting currency with stakeholders
