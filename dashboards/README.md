@@ -1,6 +1,8 @@
 # Dashboards (Part 3)
 
-Interactive 5-page **Power BI Project (`.pbip`)** located at [`powerbi/RetailBI.pbip`](powerbi/RetailBI.pbip), styled with [`accenture_theme.json`](accenture_theme.json). A companion step-by-step manual rebuild guide is available in [`04_tutorial_powerbi_do_zero.md`](04_tutorial_powerbi_do_zero.md).
+- **Interactive Web Suite (GitHub Pages):** [`index.html`](index.html) (6 tabs, offline-safe Chart.js 4.4.4, no raw PII, Dark/Light toggle, live IAM/RLS switcher) — published via `.github/workflows/pages.yml` to https://costajr007.github.io/bi-capstone-project/
+- **Power BI Project source artifacts:** [`powerbi/RetailBI.pbip`](powerbi/RetailBI.pbip) (PBIR + TMDL, styled with [`accenture_theme.json`](accenture_theme.json); compiled `.pbix` is an optional Desktop export).
+- **Manual rebuild guide:** [`04_tutorial_powerbi_do_zero.md`](04_tutorial_powerbi_do_zero.md).
 
 ## Implemented Views (5 Pages)
 1. **Executive Overview (`page_exec`)** — `Net Revenue`, `Total Profit`, `Profit Margin %`, `AOV`, `YoY % (Oct-Aug)`, `MoM % (Aug vs Jul)`, full-month trend with `YearQuarter → YearMonth → Date` drill-down, payment method share (clean donut), category revenue vs. profit, and sorted discount margin impact (`0%`–`15%`).
